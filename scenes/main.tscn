@@ -1,0 +1,463 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvk27ydt3vh7t"]
+
+[ext_resource type="Script" uid="uid://bi52veo1x3c4x" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://bkppoqik2ancw" path="res://scripts/ui_controller.gd" id="2_ui"]
+[ext_resource type="PackedScene" uid="uid://cub5c5ahwiuvj" path="res://scenes/player.tscn" id="3_player"]
+
+[sub_resource type="RectangleShape2D" id="shape_outer_h"]
+size = Vector2(900, 14)
+
+[sub_resource type="RectangleShape2D" id="shape_outer_v"]
+size = Vector2(14, 460)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.02, 0.02, 0.06, 1)
+
+[node name="OuterWalls" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="OuterWalls"]
+position = Vector2(640, 110)
+
+[node name="Col" type="CollisionShape2D" parent="OuterWalls/TopWall"]
+shape = SubResource("shape_outer_h")
+
+[node name="Glow" type="ColorRect" parent="OuterWalls/TopWall"]
+offset_left = -454.0
+offset_top = -11.0
+offset_right = 454.0
+offset_bottom = 11.0
+color = Color(0.1, 0.5, 0.9, 0.3)
+
+[node name="Wall" type="ColorRect" parent="OuterWalls/TopWall"]
+offset_left = -450.0
+offset_top = -7.0
+offset_right = 450.0
+offset_bottom = 7.0
+color = Color(0.1, 0.5, 0.9, 1)
+
+[node name="Wall2" type="ColorRect" parent="OuterWalls/TopWall"]
+offset_left = -450.0
+offset_top = 493.0
+offset_right = 450.0
+offset_bottom = 507.0
+color = Color(0.1, 0.5, 0.9, 1)
+
+[node name="BottomWall" type="StaticBody2D" parent="OuterWalls"]
+position = Vector2(640, 610)
+
+[node name="Col" type="CollisionShape2D" parent="OuterWalls/BottomWall"]
+shape = SubResource("shape_outer_h")
+
+[node name="Glow" type="ColorRect" parent="OuterWalls/BottomWall"]
+offset_left = -454.0
+offset_top = -11.0
+offset_right = 454.0
+offset_bottom = 11.0
+color = Color(0.1, 0.5, 0.9, 0.3)
+
+[node name="LeftWall" type="StaticBody2D" parent="OuterWalls"]
+position = Vector2(197, 360)
+
+[node name="Col" type="CollisionShape2D" parent="OuterWalls/LeftWall"]
+shape = SubResource("shape_outer_v")
+
+[node name="Glow" type="ColorRect" parent="OuterWalls/LeftWall"]
+offset_left = -11.0
+offset_top = -234.0
+offset_right = 11.0
+offset_bottom = 234.0
+color = Color(0.1, 0.5, 0.9, 0.3)
+
+[node name="Wall" type="ColorRect" parent="OuterWalls/LeftWall"]
+offset_left = -7.0
+offset_top = -230.0
+offset_right = 7.0
+offset_bottom = 230.0
+color = Color(0.1, 0.5, 0.9, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="OuterWalls"]
+position = Vector2(1083, 360)
+
+[node name="Col" type="CollisionShape2D" parent="OuterWalls/RightWall"]
+shape = SubResource("shape_outer_v")
+
+[node name="Glow" type="ColorRect" parent="OuterWalls/RightWall"]
+offset_left = -11.0
+offset_top = -234.0
+offset_right = 11.0
+offset_bottom = 234.0
+color = Color(0.1, 0.5, 0.9, 0.3)
+
+[node name="Wall" type="ColorRect" parent="OuterWalls/RightWall"]
+offset_left = -7.0
+offset_top = -230.0
+offset_right = 7.0
+offset_bottom = 230.0
+color = Color(0.1, 0.5, 0.9, 1)
+
+[node name="WallsContainer" type="Node2D" parent="."]
+
+[node name="LettersContainer" type="Node2D" parent="."]
+
+[node name="GhostsContainer" type="Node2D" parent="."]
+
+[node name="OrbsContainer" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(640, 360)
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("2_ui")
+
+[node name="StartScreen" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="UI/StartScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.06, 0.95)
+
+[node name="Title" type="Label" parent="UI/StartScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 100.0
+offset_right = 300.0
+offset_bottom = 180.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0, 1)
+theme_override_font_sizes/font_size = 72
+text = "WORDMAN"
+horizontal_alignment = 1
+
+[node name="UmlautHintLabel" type="Label" parent="UI/StartScreen"]
+layout_mode = 0
+offset_left = 567.0
+offset_top = 683.0
+offset_right = 607.0
+offset_bottom = 706.0
+
+[node name="Subtitle" type="Label" parent="UI/StartScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 180.0
+offset_right = 300.0
+offset_bottom = 220.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "German Vocabulary Adventure"
+horizontal_alignment = 1
+
+[node name="Instructions" type="Label" parent="UI/StartScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 270.0
+offset_right = 380.0
+offset_bottom = 644.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "CONTROLS: WASD or Arrow Keys
+
+GOAL: Spell the German word by collecting letters in order
+
+⚠ Wrong letter = -3 seconds
+👻 Ghost touch = -5 seconds  
+⭐ Time Orb = +5 seconds
+
+LEVELS: Complete 3 words to advance
+         More ghosts + faster ghosts each level!
+
+Level 1 (Blue) → Level 2 (Green) → Level 3 (Yellow) 
+         → Level 4 (Orange) → Level 5 (Red)"
+horizontal_alignment = 1
+
+[node name="StartPrompt" type="Label" parent="UI/StartScreen"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 550.0
+offset_right = 200.0
+offset_bottom = 600.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 28
+text = "Press SPACE to Start"
+horizontal_alignment = 1
+
+[node name="GameUI" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="Control" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 90.0
+grow_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="UI/GameUI/TopBar"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 12.0
+offset_right = 250.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.3, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "SCORE: 0"
+
+[node name="RoundLabel" type="Label" parent="UI/GameUI/TopBar"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 48.0
+offset_right = 150.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "ROUND 1"
+
+[node name="LevelLabel" type="Label" parent="UI/GameUI/TopBar"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 68.0
+offset_right = 180.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.1, 0.5, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "LEVEL 1"
+
+[node name="TimerContainer" type="Control" parent="UI/GameUI/TopBar"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 15.0
+offset_right = 150.0
+offset_bottom = 65.0
+grow_horizontal = 2
+
+[node name="TimerBar" type="ColorRect" parent="UI/GameUI/TopBar/TimerContainer"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 24.0
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="TimerFill" type="ColorRect" parent="UI/GameUI/TopBar/TimerContainer/TimerBar"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 24.0
+pivot_offset = Vector2(0, 12)
+color = Color(0.2, 0.9, 0.4, 1)
+
+[node name="TimerLabel" type="Label" parent="UI/GameUI/TopBar/TimerContainer"]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 300.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "30"
+horizontal_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="UI/GameUI/TopBar"]
+visible = false
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 15.0
+offset_right = 1250.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(1, 0.7, 0.2, 1)
+theme_override_font_sizes/font_size = 26
+text = "COMBO x3"
+horizontal_alignment = 2
+
+[node name="PromptPanel" type="Panel" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 628.0
+offset_right = 250.0
+offset_bottom = 673.0
+grow_horizontal = 2
+
+[node name="PromptLabel" type="Label" parent="UI/GameUI/PromptPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.5, 1)
+theme_override_font_sizes/font_size = 24
+text = "What is this in German?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressContainer" type="Control" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -42.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ProgressLabel" type="Label" parent="UI/GameUI/ProgressContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 36
+text = "_ _ _ _"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI/GameUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 300.0
+offset_right = 150.0
+offset_bottom = 350.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverScreen" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="UI/GameOverScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.06, 0.94)
+
+[node name="Panel" type="Control" parent="UI/GameOverScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -220.0
+offset_right = 300.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UI/GameOverScreen/Panel"]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 48
+text = "TIME'S UP!"
+horizontal_alignment = 1
+
+[node name="AnswerLabel" type="Label" parent="UI/GameOverScreen/Panel"]
+layout_mode = 0
+offset_top = 80.0
+offset_right = 600.0
+offset_bottom = 115.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+theme_override_font_sizes/font_size = 22
+text = "The answer was: BEISPIEL"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="UI/GameOverScreen/Panel"]
+layout_mode = 0
+offset_top = 130.0
+offset_right = 600.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(0.1, 0.5, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "Reached Level 3"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="UI/GameOverScreen/Panel"]
+layout_mode = 0
+offset_top = 180.0
+offset_right = 600.0
+offset_bottom = 215.0
+theme_override_colors/font_color = Color(0.5, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Words: 5  |  Best Combo: x4"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="UI/GameOverScreen/Panel"]
+layout_mode = 0
+offset_top = 240.0
+offset_right = 600.0
+offset_bottom = 340.0
+theme_override_colors/font_color = Color(1, 0.85, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "SCORE: 1250
+HIGH SCORE: 2400"
+horizontal_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="UI/GameOverScreen/Panel"]
+layout_mode = 0
+offset_top = 370.0
+offset_right = 600.0
+offset_bottom = 410.0
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 22
+text = "Press SPACE to Play Again"
+horizontal_alignment = 1

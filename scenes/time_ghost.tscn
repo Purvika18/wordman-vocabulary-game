@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1s5t3b8t0wxs"]
+
+[ext_resource type="Script" uid="uid://bsckwu225v66d" path="res://scripts/time_ghost.gd" id="1_ghost"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ghost"]
+radius = 22.0
+
+[node name="TimeGhost" type="Area2D"]
+z_index = 5
+script = ExtResource("1_ghost")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ghost")
+
+[node name="Glow" type="Polygon2D" parent="."]
+z_index = -1
+color = Color(0.7, 0.2, 0.9, 0.4)
+polygon = PackedVector2Array(-30, -10, -25, -25, -10, -30, 10, -30, 25, -25, 30, -10, 30, 20, 20, 30, 10, 20, 0, 30, -10, 20, -20, 30, -30, 20)
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.6, 0.15, 0.8, 1)
+polygon = PackedVector2Array(-24, -8, -20, -20, -8, -24, 8, -24, 20, -20, 24, -8, 24, 16, 16, 24, 8, 16, 0, 24, -8, 16, -16, 24, -24, 16)
+
+[node name="Eyes" type="Node2D" parent="."]
+
+[node name="LeftEye" type="Polygon2D" parent="Eyes"]
+position = Vector2(-8, -6)
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-5, -6, 5, -6, 5, 4, -5, 4)
+
+[node name="LeftPupil" type="Polygon2D" parent="Eyes"]
+position = Vector2(-6, -4)
+color = Color(0.1, 0.1, 0.3, 1)
+polygon = PackedVector2Array(-3, -4, 3, -4, 3, 2, -3, 2)
+
+[node name="RightEye" type="Polygon2D" parent="Eyes"]
+position = Vector2(8, -6)
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-5, -6, 5, -6, 5, 4, -5, 4)
+
+[node name="RightPupil" type="Polygon2D" parent="Eyes"]
+position = Vector2(10, -4)
+color = Color(0.1, 0.1, 0.3, 1)
+polygon = PackedVector2Array(-3, -4, 3, -4, 3, 2, -3, 2)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
